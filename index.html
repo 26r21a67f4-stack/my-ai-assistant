@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="My AI Assistant — your daily writing and AI news workspace.">
+  <title>My AI Assistant</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">✦</div>
+    <div class="brand-copy"><strong>My AI Assistant</strong><small>Your everyday workspace</small></div>
+    <button id="installBtn" class="install-btn" hidden>Install</button>
+  </header>
+
+  <main>
+    <section id="home" class="page active">
+      <div class="welcome">
+        <p class="eyebrow">YOUR PERSONAL WORKSPACE</p>
+        <h1>Make today<br><span>easier.</span></h1>
+        <p class="muted">Write clearly, stay informed, and keep your day moving.</p>
+      </div>
+      <div class="quick-grid">
+        <button class="quick-card" data-go="writer"><span class="quick-icon purple">✉</span><b>Write an email</b><small>Draft a clear reply</small></button>
+        <button class="quick-card" data-go="writer"><span class="quick-icon green">◉</span><b>WhatsApp message</b><small>Compose a response</small></button>
+        <button class="quick-card" data-go="news"><span class="quick-icon orange">✧</span><b>AI updates</b><small>Explore trusted sources</small></button>
+        <button class="quick-card" data-go="saved"><span class="quick-icon blue">▤</span><b>Saved drafts</b><small>Pick up where you left off</small></button>
+      </div>
+      <section class="panel">
+        <div class="section-head"><div><p class="eyebrow">DAILY FOCUS</p><h2>Your workspace</h2></div><span class="live-dot">Local</span></div>
+        <p class="muted">Your drafts and preferences stay on this device in this starter version.</p>
+        <div class="focus-row"><span>✍️</span><div><b>Write with confidence</b><small>Turn a few notes into a polished message.</small></div></div>
+        <div class="focus-row"><span>📰</span><div><b>Follow AI developments</b><small>Open selected AI news communities and publications.</small></div></div>
+      </section>
+      <p class="footnote">Starter edition · No account or API key required</p>
+    </section>
+
+    <section id="writer" class="page">
+      <div class="page-heading"><p class="eyebrow">WRITING STUDIO</p><h1>What are we<br><span>writing today?</span></h1><p class="muted">Create a draft, review it, then copy or open your messaging app.</p></div>
+      <div class="panel form-panel">
+        <label for="kind">Message type</label>
+        <select id="kind">
+          <option value="email">Professional email</option>
+          <option value="whatsapp">WhatsApp message</option>
+          <option value="followup">Follow-up message</option>
+          <option value="thankyou">Thank-you message</option>
+          <option value="meeting">Meeting request</option>
+          <option value="custom">Custom message</option>
+        </select>
+        <label for="recipient">Recipient (optional)</label>
+        <input id="recipient" placeholder="e.g. Alex, a client, your team">
+        <label for="tone">Tone</label>
+        <select id="tone"><option>Professional</option><option>Friendly</option><option>Short and direct</option><option>Warm</option></select>
+        <label for="notes">What do you want to say?</label>
+        <textarea id="notes" rows="5" placeholder="Write your rough points here. Example: Ask Sam if Friday's meeting can move to 3 PM."></textarea>
+        <button id="generateBtn" class="primary-btn">Generate draft <span>↗</span></button>
+      </div>
+      <div id="resultPanel" class="panel result-panel" hidden>
+        <div class="section-head"><h2>Your draft</h2><span class="live-dot">Editable</span></div>
+        <textarea id="draft" rows="8" aria-label="Generated message draft"></textarea>
+        <div class="button-row"><button id="copyBtn" class="secondary-btn">Copy</button><button id="saveBtn" class="secondary-btn">Save draft</button></div>
+        <div class="button-row"><button id="emailBtn" class="outline-btn">Open email</button><button id="waBtn" class="outline-btn">Open WhatsApp</button></div>
+        <p class="tiny muted">Always review names, facts, dates and tone before sending.</p>
+      </div>
+    </section>
+
+    <section id="news" class="page">
+      <div class="page-heading"><p class="eyebrow">YOUR READING LIST</p><h1>Stay curious.<br><span>Stay current.</span></h1><p class="muted">Open AI news sources and communities. This starter does not scrape private feeds or bypass platform access.</p></div>
+      <div class="news-list">
+        <a class="news-card" href="https://www.reddit.com/r/artificial/" target="_blank" rel="noopener"><span class="source-icon">r/</span><span><b>Reddit · r/artificial</b><small>AI discussion and community posts</small></span><i>↗</i></a>
+        <a class="news-card" href="https://www.reddit.com/r/MachineLearning/" target="_blank" rel="noopener"><span class="source-icon">r/</span><span><b>Reddit · r/MachineLearning</b><small>Research and machine learning</small></span><i>↗</i></a>
+        <a class="news-card" href="https://www.linkedin.com/feed/" target="_blank" rel="noopener"><span class="source-icon">in</span><span><b>LinkedIn feed</b><small>Updates from your professional network</small></span><i>↗</i></a>
+        <a class="news-card" href="https://x.com/search?q=AI&src=typed_query" target="_blank" rel="noopener"><span class="source-icon">𝕏</span><span><b>X · AI search</b><small>Recent public AI conversations</small></span><i>↗</i></a>
+        <a class="news-card" href="https://www.technologyreview.com/topic/artificial-intelligence/" target="_blank" rel="noopener"><span class="source-icon">MIT</span><span><b>MIT Technology Review</b><small>Artificial intelligence coverage</small></span><i>↗</i></a>
+        <a class="news-card" href="https://www.theverge.com/ai-artificial-intelligence" target="_blank" rel="noopener"><span class="source-icon">V</span><span><b>The Verge · AI</b><small>AI product and industry news</small></span><i>↗</i></a>
+      </div>
+      <div class="notice"><b>Coming in the next version</b><p>Automatic feed collection, duplicate removal, AI summaries and a scheduled morning briefing. Platform APIs and feed permissions will determine which sources can be automated.</p></div>
+    </section>
+
+    <section id="saved" class="page">
+      <div class="page-heading"><p class="eyebrow">YOUR LIBRARY</p><h1>Saved <span>drafts.</span></h1><p class="muted">Drafts saved on this device.</p></div>
+      <div id="savedList" class="saved-list"></div>
+      <button id="clearSaved" class="text-btn">Clear all saved drafts</button>
+    </section>
+
+    <section id="settings" class="page">
+      <div class="page-heading"><p class="eyebrow">PREFERENCES</p><h1>App <span>settings.</span></h1></div>
+      <div class="panel">
+        <label for="displayName">Your display name</label><input id="displayName" placeholder="What should we call you?">
+        <button id="saveSettings" class="primary-btn">Save preferences</button>
+        <p id="settingsStatus" class="tiny muted"></p>
+      </div>
+      <div class="notice"><b>Privacy in this starter</b><p>Drafts and settings are stored in your browser's local storage. They are not synced between devices. Do not use a shared device for private drafts.</p></div>
+      <div class="panel"><b>About</b><p class="muted">My AI Assistant · Starter v1.0</p><p class="tiny muted">This is a working prototype, not yet a multi-user AI service. Public launch features such as accounts, secure server-side AI, moderation, rate limits and privacy policy still need to be added.</p></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <button class="nav-item active" data-page="home"><span>⌂</span><small>Home</small></button>
+    <button class="nav-item" data-page="writer"><span>✎</span><small>Write</small></button>
+    <button class="nav-item" data-page="news"><span>✧</span><small>AI news</small></button>
+    <button class="nav-item" data-page="saved"><span>▤</span><small>Saved</small></button>
+    <button class="nav-item" data-page="settings"><span>⚙</span><small>Settings</small></button>
+  </nav>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
